@@ -1,10 +1,10 @@
-#(2016/08/05)[javascript模块化开发](https://segmentfault.com/a/1190000000733959)
+# (2016/08/05)[javascript模块化开发](https://segmentfault.com/a/1190000000733959)
 
 根据AMD规范，我们可以使用define定义模块，使用require调用模块。
 
 目前，通行的js模块规范主要有两种：CommonJS和AMD。
 
-##AMD规范
+## AMD规范
 
 AMD 即Asynchronous Module Definition，中文名是“异步模块定义”的意思。它是一个在浏览器端模块化开发的规范，服务器端的规范是CommonJS
 
@@ -12,11 +12,11 @@ AMD 即Asynchronous Module Definition，中文名是“异步模块定义”的�
 
 AMD 是 RequireJS 在推广过程中对模块定义的规范化的产出。
 
-###define() 函数
+### define() 函数
 
 AMD规范只定义了一个函数 define，它是全局变量。函数的描述为：`define(id?, dependencies?, factory);`
 
-###参数说明：
+### 参数说明：
 
 id：指定义中模块的名字，可选；如果没有提供该参数，模块的名字应该默认为模块加载器请求的指定脚本的名字。如果提供了该参数，模块名必须是“顶级”的和绝对的（不允许相对名字）。
 
@@ -24,7 +24,7 @@ id：指定义中模块的名字，可选；如果没有提供该参数，模块
 
 工厂方法factory，模块初始化要执行的函数或对象。如果为函数，它应该只被执行一次。如果是对象，此对象应该为模块的输出值。
 
-###模块名的格式
+### 模块名的格式
 
 模块名用来唯一标识定义中模块，它们同样在依赖性数组中使用：
 
@@ -37,7 +37,7 @@ id：指定义中模块的名字，可选；如果没有提供该参数，模块
 相对的模块名从 "require" 书写和调用的模块解析
 ```
 
-###使用 require 和 exports
+### 使用 require 和 exports
 
 创建一个名为`"alpha"`的模块，使用了`require`，`exports`，和名为`"beta"`的模块:
 
@@ -57,7 +57,7 @@ AMD规范中文版：https://github.com/amdjs/amdjs-api/wiki/AMD-(%E4%B8%AD%E6%9
 
 目前，实现AMD的库有`RequireJS` 、`curl` 、`Dojo` 、`Nodules` 等。
 
-##CommonJS规范
+## CommonJS规范
 
 `CommonJS`是服务器端模块的规范，`Node.js`采用了这个规范。Node.JS首先采用了js模块化的概念。
 
@@ -83,7 +83,7 @@ module.exports = function () {
 
 CommonJS 规范：[http://javascript.ruanyifeng.com/nodejs/commonjs.html](http://javascript.ruanyifeng.com/nodejs/commonjs.html)
 
-##RequireJS和SeaJS
+## RequireJS和SeaJS
 
 `RequireJS`由James Burke创建，他也是AMD规范的创始人。
 
@@ -101,7 +101,7 @@ CommonJS 规范：[http://javascript.ruanyifeng.com/nodejs/commonjs.html](http:/
 
 `RequireJS`的用法：[http://www.ruanyifeng.com/blog/2012/11/require_js.html](http://www.ruanyifeng.com/blog/2012/11/require_js.html)
 
-##为什么要用requireJS
+## 为什么要用requireJS
 
 试想一下，如果一个网页有很多的js文件，那么浏览器在下载该页面的时候会先加载js文件，从而停止了网页的渲染，如果文件越多，浏览器可能失去响应。其次，要保证js文件的依赖性，依赖性最大的模块（文件）要放在最后加载，当依赖关系很复杂的时候，代码的编写和维护都会变得困难。
 
@@ -113,7 +113,7 @@ RequireJS就是为了解决这两个问题而诞生的：
 
 RequireJS文件下载：http://www.requirejs.cn/docs/download.html
 
-##AMD和CMD
+## AMD和CMD
 
 `CMD`（Common Module Definition） 通用模块定义。该规范明确了模块的基本书写格式和基本交互规则。该规范是在国内发展出来的。*AMD是依赖关系前置，CMD是按需加载*。
 
@@ -155,7 +155,7 @@ define(function(require, exports, module) {
 	// 此处略去 100 行
 	var b = require('./b') // 依赖可以就近书写
 	b.doSomething()
-	// ... 
+	// ...
 })
 
 // AMD 默认推荐的是
@@ -164,7 +164,7 @@ define(['./a', './b'], function(a, b) { // 依赖必须一开始就写好
 	// 此处略去 100 行
 	b.doSomething()
 	...
-}) 
+})
 ```
 
 另外一个区别是：
